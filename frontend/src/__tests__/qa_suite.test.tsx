@@ -22,7 +22,7 @@ describe("SatyaCheck Complete Frontend QA Suite", () => {
     expect(
       screen.getByRole("heading", { name: /The Trust Layer for AI Document Intelligence/i })
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Verify a Document/i })).toHaveAttribute(
+    expect(screen.getAllByRole("link", { name: /Open Workspace/i })[0]).toHaveAttribute(
       "href",
       "/workspace"
     );

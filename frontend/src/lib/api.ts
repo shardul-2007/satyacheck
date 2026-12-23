@@ -80,7 +80,7 @@ export async function uploadDocument(
     };
 
     xhr.onerror = () => {
-      reject(new Error("Network error while connecting to SatyaCheck backend."));
+      reject(formatConnectionError(new Error("Network error")));
     };
 
     const formData = new FormData();

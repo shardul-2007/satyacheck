@@ -77,11 +77,11 @@ describe("SatyaCheck Frontend Accessibility & Responsive UI", () => {
     expect(screen.getByText(/Grand Total: INR 1,180.00/)).toBeInTheDocument();
   });
 
-  it("displays explicit MODEL NOT CONFIGURED and unreachable error states", () => {
+  it("displays explicit MODEL NOT CONFIGURED and unavailable backend states", () => {
     const { rerender } = render(
       <ModelStatus health={null} loading={false} error="Connection refused" />
     );
-    expect(screen.getByRole("alert")).toHaveTextContent(/backend unreachable/i);
+    expect(screen.getByRole("status")).toHaveTextContent(/backend connection unavailable/i);
 
     rerender(
       <ModelStatus

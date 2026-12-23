@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  BarChart3,
   BookOpen,
   CheckCircle2,
   FileCheck2,
@@ -24,8 +25,8 @@ export default function HomePage() {
       <section className="reveal-fade border-b border-[#E4DDD0] py-14 sm:py-20">
         <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#E4DDD0] bg-[#F3EFE6] px-3.5 py-1 text-xs font-medium text-[#57534E]">
-              <span className="h-2 w-2 rounded-full bg-[#C25934]" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#E4DDD0] bg-white px-3.5 py-1 text-xs font-medium text-[#57534E] shadow-sm">
+              <span className="h-2 w-2 rounded-full bg-[#D95D39]" aria-hidden="true" />
               BharatGen Patram Innovision 2026 · Track 3: Zero Silent Errors
             </div>
 
@@ -33,7 +34,7 @@ export default function HomePage() {
               The Trust Layer for AI Document Intelligence.
             </h1>
 
-            <p className="max-w-xl text-base font-medium text-[#C25934]">
+            <p className="max-w-xl text-base font-medium text-[#D95D39]">
               Trust every answer. Verify every claim. Abstain when uncertain.
             </p>
 
@@ -41,49 +42,43 @@ export default function HomePage() {
               Vision-language models can read complex invoices, forms, and mixed-script scans
               without traditional OCR. Yet a single misread digit or guessed field becomes a{" "}
               <strong className="font-semibold text-[#1C1917]">silent error</strong>. SatyaCheck
-              wraps <code className="rounded bg-[#F3EFE6] px-1.5 py-0.5 text-xs">Patram 1.5</code>{" "}
-              with evidence grounding, targeted rechecks, deterministic math rules, and strict
+              wraps <code className="rounded bg-white px-1.5 py-0.5 text-xs">Patram 1.5</code> with
+              evidence grounding, targeted rechecks, deterministic math rules, and strict
               abstention.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href="/workspace"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#C25934] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#A84927] active:scale-[0.98]"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#D95D39] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#BE4B2A] active:scale-[0.98]"
               >
-                Verify a Document <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Open Workspace <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <a
-                href="#how-it-works"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#D6CEC0] bg-white px-5 py-3 text-sm font-medium text-[#1C1917] transition-colors hover:bg-[#F3EFE6]"
-              >
-                How SatyaCheck Works
-              </a>
               <Link
                 href="/methodology"
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-[#57534E] hover:text-[#C25934]"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#D6CEC0] bg-white px-5 py-3 text-sm font-medium text-[#1C1917] transition-colors hover:bg-[#F3EFE6]"
               >
-                <BookOpen className="h-4 w-4" aria-hidden="true" /> Methodology
+                <BookOpen className="h-4 w-4 text-[#D95D39]" aria-hidden="true" />
+                Explore Methodology
               </Link>
             </div>
 
-            {/* Compact Document & Book Visuals */}
             <div className="pt-2">
               <HeroDocumentCluster />
             </div>
           </div>
 
-          {/* Realistic Product Preview Card (Illustrative Schema Walkthrough) */}
+          {/* Product Dashboard Preview Card */}
           <div className="rounded-2xl border border-[#E4DDD0] bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between border-b border-[#E4DDD0] pb-3">
               <div className="flex items-center gap-2.5">
                 <MiniInvoiceIllustration className="h-9 w-8" />
                 <div>
                   <p className="text-xs font-semibold text-[#1C1917]">
-                    Illustrative Verification Preview
+                    Verification Preview (Schema Example)
                   </p>
                   <p className="text-[11px] text-[#57534E]">
-                    Synthetic Invoice · Schema Walkthrough
+                    Synthetic Invoice · Evidence Grounding
                   </p>
                 </div>
               </div>
@@ -93,7 +88,7 @@ export default function HomePage() {
             </div>
 
             <div className="mt-4 space-y-3">
-              <div className="rounded-xl border border-[#B8D7C4] bg-[#EEF6F1]/70 p-3">
+              <div className="rounded-xl border border-[#A7D7CC] bg-[#E9F5F2]/70 p-3">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-xs font-semibold text-[#1C1917]">
                     invoice_number
@@ -106,7 +101,7 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#EED19A] bg-[#FEF7E8]/80 p-3">
+              <div className="rounded-xl border border-[#E8C975] bg-[#FEF5D4]/75 p-3">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-xs font-semibold text-[#1C1917]">
                     grand_total
@@ -138,15 +133,15 @@ export default function HomePage() {
       {/* 2. How SatyaCheck Works */}
       <section id="how-it-works" className="border-b border-[#E4DDD0] py-16">
         <div className="max-w-2xl space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#C25934]">
-            Verification Workflow
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#D95D39]">
+            How SatyaCheck Works
           </p>
           <h2 className="font-serif text-3xl font-semibold text-[#1C1917]">
-            How SatyaCheck eliminates silent errors
+            Four independent layers between model output and trust
           </h2>
           <p className="text-sm leading-relaxed text-[#57534E]">
             Every answer produced by Patram 1.5 is treated as an unverified candidate until
-            independent checks confirm it.
+            evidence, consistency, and deterministic checks confirm it.
           </p>
         </div>
 
@@ -174,16 +169,16 @@ export default function HomePage() {
               step: "04",
               title: "Deterministic Rules & Verdict",
               desc: "Precondition-guarded arithmetic, date, and unit rules assign VERIFIED, REVIEW_REQUIRED, or ABSTAIN.",
-              icon: <ShieldCheck className="h-8 w-8 text-[#2F6F4E]" aria-hidden="true" />,
+              icon: <ShieldCheck className="h-8 w-8 text-[#2E7D6B]" aria-hidden="true" />,
             },
           ].map((item) => (
             <div
               key={item.step}
-              className="flex flex-col justify-between rounded-2xl border border-[#E4DDD0] bg-white p-5 transition-shadow hover:shadow-md"
+              className="flex flex-col justify-between rounded-2xl border border-[#E4DDD0] bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold text-[#C25934]">
+                  <span className="font-mono text-xs font-semibold text-[#D95D39]">
                     STEP {item.step}
                   </span>
                   {item.icon}
@@ -196,10 +191,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Three Decision Outcomes */}
+      {/* 3. VERIFIED / REVIEW_REQUIRED / ABSTAIN */}
       <section id="outcomes" className="border-b border-[#E4DDD0] py-16">
         <div className="max-w-2xl space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#C25934]">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#D95D39]">
             Decision Policy
           </p>
           <h2 className="font-serif text-3xl font-semibold text-[#1C1917]">
@@ -211,7 +206,7 @@ export default function HomePage() {
         </div>
 
         <div className="mt-8 grid gap-5 md:grid-cols-3">
-          <div className="space-y-3 rounded-2xl border border-[#B8D7C4] bg-[#EEF6F1]/60 p-6">
+          <div className="space-y-3 rounded-2xl border border-[#A7D7CC] bg-white p-6 shadow-sm">
             <DecisionBadge decision="VERIFIED" />
             <h3 className="text-base font-semibold text-[#1C1917]">Safe for Automation</h3>
             <p className="text-xs leading-relaxed text-[#57534E]">
@@ -220,7 +215,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="space-y-3 rounded-2xl border border-[#EED19A] bg-[#FEF7E8]/70 p-6">
+          <div className="space-y-3 rounded-2xl border border-[#E8C975] bg-white p-6 shadow-sm">
             <DecisionBadge decision="REVIEW_REQUIRED" />
             <h3 className="text-base font-semibold text-[#1C1917]">Targeted Human Review</h3>
             <p className="text-xs leading-relaxed text-[#57534E]">
@@ -229,7 +224,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="space-y-3 rounded-2xl border border-[#E8B8B8] bg-[#FDF0F0]/70 p-6">
+          <div className="space-y-3 rounded-2xl border border-[#E8B8B8] bg-white p-6 shadow-sm">
             <DecisionBadge decision="ABSTAIN" />
             <h3 className="text-base font-semibold text-[#1C1917]">Refusal to Guess</h3>
             <p className="text-xs leading-relaxed text-[#57534E]">
@@ -240,19 +235,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Capabilities & Architecture */}
+      {/* 4. Architecture & Benchmark Overview */}
       <section id="architecture" className="border-b border-[#E4DDD0] py-16">
         <div className="grid gap-10 lg:grid-cols-2">
-          <div className="space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#C25934]">
-              Product Capabilities
+          <div className="space-y-4 rounded-2xl border border-[#E4DDD0] bg-white p-6 shadow-sm">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#D95D39]">
+              Evidence Verification Architecture
             </p>
-            <h2 className="font-serif text-3xl font-semibold text-[#1C1917]">
+            <h2 className="font-serif text-2xl font-semibold text-[#1C1917]">
               Built for evidence, not guesswork
             </h2>
-            <ul className="space-y-3 pt-2 text-sm text-[#57534E]">
+            <ul className="space-y-3 pt-1 text-xs leading-relaxed text-[#57534E]">
               <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2F6F4E]" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2E7D6B]" />
                 <span>
                   <strong className="text-[#1C1917]">No Fabricated Locators:</strong> Bounding
                   boxes appear only when genuinely returned; otherwise page numbers and verbatim
@@ -260,7 +255,7 @@ export default function HomePage() {
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Scale className="mt-0.5 h-4 w-4 shrink-0 text-[#C25934]" />
+                <Scale className="mt-0.5 h-4 w-4 shrink-0 text-[#D95D39]" />
                 <span>
                   <strong className="text-[#1C1917]">Precondition-Guarded Rules:</strong> Never
                   assumes a tax rate or assumes a missing discount is zero.
@@ -274,37 +269,34 @@ export default function HomePage() {
                   OpenAI-compatible <code>vLLM</code>, with honest unavailability states.
                 </span>
               </li>
-              <li className="flex items-start gap-2.5">
-                <FileCheck2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2F6F4E]" />
-                <span>
-                  <strong className="text-[#1C1917]">Silent Error Challenge:</strong> 50 synthetic
-                  documents &amp; 550 evaluation cases across 10 controlled failure categories.
-                </span>
-              </li>
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-[#E4DDD0] bg-[#F3EFE6]/70 p-6">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#57534E]">
-              System Architecture
-            </p>
-            <div className="mt-4 space-y-3 font-mono text-xs text-[#1C1917]">
-              <div className="rounded-lg border border-[#E4DDD0] bg-white p-3">
-                1. Next.js App Router UI → Direct Upload to FastAPI <code>/api/v1</code>
-              </div>
-              <div className="rounded-lg border border-[#E4DDD0] bg-white p-3">
-                2. PyMuPDF + Pillow → Page PNGs + Readability Metrics + SHA-256
-              </div>
-              <div className="rounded-lg border border-[#E4DDD0] bg-white p-3">
-                3. PatramClient → Primary Extraction + Scoped High-Risk Recheck
-              </div>
-              <div className="rounded-lg border border-[#E4DDD0] bg-white p-3">
-                4. Verification Engine → Evidence + Rules + Decision + AuditReport
-              </div>
+          <div className="space-y-4 rounded-2xl border border-[#E4DDD0] bg-white p-6 shadow-sm">
+            <div className="flex items-center justify-between">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#D95D39]">
+                Benchmark Design
+              </p>
+              <BarChart3 className="h-5 w-5 text-[#2E7D6B]" aria-hidden="true" />
             </div>
-            <div className="mt-5 flex flex-wrap gap-3 text-xs font-medium">
-              <Link href="/benchmarks" className="text-[#C25934] hover:underline">
-                Explore Benchmark Suite →
+            <h2 className="font-serif text-2xl font-semibold text-[#1C1917]">
+              Silent Error Challenge (550 Cases)
+            </h2>
+            <p className="text-xs leading-relaxed text-[#57534E]">
+              Compares Patram alone against Patram + SatyaCheck across 50 synthetic documents and 10
+              controlled failure-mode categories: arithmetic mismatches, blurred regions, missing
+              fields, conflicting dates, and cross-page contradictions.
+            </p>
+            <div className="flex items-center gap-2 rounded-lg border border-[#E8C975] bg-[#FEF5D4]/60 px-3 py-2 text-[11px] text-[#A66300]">
+              <FileCheck2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>
+                Currently validated in synthetic fixture mode; real Patram 1.5 GPU benchmarks run
+                via <code>evaluation.run_all --mode real</code>.
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-4 pt-1 text-xs font-semibold">
+              <Link href="/benchmarks" className="text-[#D95D39] hover:underline">
+                View Benchmark Dashboard →
               </Link>
               <Link href="/status" className="text-[#57534E] hover:text-[#1C1917]">
                 Check System Status →
@@ -316,26 +308,26 @@ export default function HomePage() {
 
       {/* 5. Final CTA */}
       <section className="py-16">
-        <div className="rounded-2xl border border-[#E4DDD0] bg-[#F3EFE6] px-6 py-10 text-center sm:px-12">
+        <div className="rounded-2xl border border-[#E4DDD0] bg-white px-6 py-10 text-center shadow-sm sm:px-12">
           <h2 className="font-serif text-2xl font-semibold text-[#1C1917] sm:text-3xl">
             Inspect every extraction with grounded evidence.
           </h2>
           <p className="mx-auto mt-2 max-w-xl text-sm text-[#57534E]">
-            Upload a synthetic or permitted public document in the Workspace, or explore the
-            verification methodology and benchmark design.
+            Upload a synthetic or permitted public document in the Workspace, inspect pages in the
+            Document Viewer, or review the verification methodology.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
               href="/workspace"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#C25934] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#A84927]"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#D95D39] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#BE4B2A]"
             >
               Open Workspace <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href="/methodology"
-              className="inline-flex items-center gap-2 rounded-lg border border-[#D6CEC0] bg-white px-5 py-2.5 text-sm font-medium text-[#1C1917] hover:bg-[#FAF7F2]"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#D6CEC0] bg-[#FAF8F4] px-5 py-2.5 text-sm font-medium text-[#1C1917] hover:bg-[#F3EFE6]"
             >
-              Read Methodology
+              Explore Methodology
             </Link>
           </div>
         </div>

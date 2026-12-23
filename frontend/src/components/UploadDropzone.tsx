@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { Upload } from "lucide-react";
+import { FolderOpen, Upload } from "lucide-react";
 
 import { MiniScanIllustration } from "@/components/DocumentIllustrations";
 
@@ -69,10 +69,10 @@ export function UploadDropzone({
             inputRef.current?.click();
           }
         }}
-        className={`cursor-pointer rounded-2xl border-2 border-dashed p-10 text-center transition-colors ${
+        className={`cursor-pointer rounded-2xl border-2 border-dashed p-8 text-center transition-colors ${
           isDragging
-            ? "border-[#C25934] bg-[#FDF1EC]"
-            : "border-[#D6CEC0] bg-white hover:border-[#C25934]/60 hover:bg-[#FAF7F2]"
+            ? "border-[#D95D39] bg-[#FDF1EC]"
+            : "border-[#D6CEC0] bg-white hover:border-[#D95D39]/60 hover:bg-[#FAF8F4]"
         }`}
       >
         <input
@@ -87,14 +87,25 @@ export function UploadDropzone({
         />
         <div className="mx-auto flex w-fit items-center gap-3">
           <MiniScanIllustration className="h-10 w-9" />
-          <Upload className="h-6 w-6 text-[#C25934]" aria-hidden="true" />
+          <Upload className="h-6 w-6 text-[#D95D39]" aria-hidden="true" />
         </div>
-        <p className="mt-4 text-sm font-semibold text-[#1C1917]">
-          Drag and drop a synthetic or public document, or press Enter to browse
+        <p className="mt-3 text-sm font-semibold text-[#1C1917]">
+          Drag and drop a synthetic or permitted public document
         </p>
-        <p className="mt-1 text-xs text-[#57534E]">
-          PDF, PNG, JPG, JPEG · Max 25 MB · Rendered temporarily outside public/
-        </p>
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#D95D39] px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm">
+            <FolderOpen className="h-3.5 w-3.5" aria-hidden="true" />
+            Browse Files
+          </span>
+        </div>
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-[11px] text-[#57534E]">
+          <span className="rounded-md bg-[#F3EFE6] px-2 py-0.5 font-medium">
+            Formats: PDF, PNG, JPG, JPEG
+          </span>
+          <span className="rounded-md bg-[#F3EFE6] px-2 py-0.5 font-medium">
+            Max size: 25 MB (20 pages)
+          </span>
+        </div>
 
         {isUploading && (
           <div className="mx-auto mt-5 max-w-sm" role="status" aria-live="polite">
@@ -104,7 +115,7 @@ export function UploadDropzone({
             </div>
             <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#E4DDD0]">
               <div
-                className="h-full bg-[#C25934] transition-all"
+                className="h-full bg-[#D95D39] transition-all"
                 style={{ width: `${progress}%` }}
               />
             </div>
