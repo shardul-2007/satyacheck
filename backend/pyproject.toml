@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "satyacheck-backend"
+version = "0.1.0"
+description = "SatyaCheck — The Trust Layer for Patram 1.5 (Backend)"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "fastapi>=0.115.0,<1.0.0",
+    "uvicorn[standard]>=0.30.0,<1.0.0",
+    "pydantic>=2.7.0,<3.0.0",
+    "pydantic-settings>=2.3.0,<3.0.0",
+    "python-multipart>=0.0.9,<1.0.0",
+    "pymupdf>=1.24.0,<2.0.0",
+    "pillow>=10.3.0,<12.0.0",
+    "httpx>=0.27.0,<1.0.0",
+]
+
+[project.optional-dependencies]
+transformers = [
+    "torch>=2.3.0",
+    "transformers>=4.45.0",
+    "accelerate>=0.33.0",
+]
+dev = [
+    "pytest>=8.2.0",
+    "ruff>=0.6.0",
+    "mypy>=1.11.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_configs = true
+
+[[tool.mypy.overrides]]
+module = ["fitz", "torch", "transformers"]
+ignore_missing_imports = true
