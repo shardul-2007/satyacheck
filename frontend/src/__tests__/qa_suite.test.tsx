@@ -20,15 +20,15 @@ describe("SatyaCheck Complete Frontend QA Suite", () => {
   it("renders Homepage with Track 3 overview, 3 outcomes, and Verify CTA", () => {
     render(<HomePage />);
     expect(
-      screen.getByRole("heading", { name: /SatyaCheck — The Trust Layer for Patram 1.5/i })
+      screen.getByRole("heading", { name: /The Trust Layer for AI Document Intelligence/i })
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Verify a Document/i })).toHaveAttribute(
       "href",
       "/workspace"
     );
-    expect(screen.getByText("VERIFIED")).toBeInTheDocument();
-    expect(screen.getByText("REVIEW_REQUIRED")).toBeInTheDocument();
-    expect(screen.getByText("ABSTAIN")).toBeInTheDocument();
+    expect(screen.getAllByText("VERIFIED").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("REVIEW_REQUIRED").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("ABSTAIN").length).toBeGreaterThanOrEqual(1);
   });
 
   it("handles valid file upload and displays processing progress", () => {
@@ -78,13 +78,13 @@ describe("SatyaCheck Complete Frontend QA Suite", () => {
 
   it("renders distinct visual styles for VERIFIED, REVIEW_REQUIRED, and ABSTAIN", () => {
     const { container, rerender } = render(<DecisionBadge decision="VERIFIED" />);
-    expect(container.querySelector("span")?.className).toContain("text-emerald-300");
+    expect(container.querySelector("span")?.className).toContain("text-[#2E7D6B]");
 
     rerender(<DecisionBadge decision="REVIEW_REQUIRED" />);
-    expect(container.querySelector("span")?.className).toContain("text-amber-300");
+    expect(container.querySelector("span")?.className).toContain("text-[#A66300]");
 
     rerender(<DecisionBadge decision="ABSTAIN" />);
-    expect(container.querySelector("span")?.className).toContain("text-red-300");
+    expect(container.querySelector("span")?.className).toContain("text-[#B33A3A]");
   });
 
   it("renders AuditReport with field results and evidence page navigation link", () => {

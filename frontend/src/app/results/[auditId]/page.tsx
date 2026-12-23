@@ -28,17 +28,17 @@ export default function VerificationResultDetailPage() {
   }, [verificationId]);
 
   return (
-    <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold text-slate-50">Verification Results</h1>
-        <Link href="/workspace" className="text-xs font-medium text-indigo-400 hover:underline">
+    <main className="mx-auto max-w-7xl space-y-6 px-4 py-10 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4DDD0] pb-4">
+        <h1 className="font-serif text-3xl font-semibold text-[#1C1917]">Verification Results</h1>
+        <Link href="/workspace" className="text-xs font-semibold text-[#C25934] hover:underline">
           ← Back to Workspace
         </Link>
       </div>
 
       {loading && (
-        <div className="flex items-center gap-2 text-xs text-slate-300">
-          <Loader2 className="h-4 w-4 animate-spin text-indigo-400" /> Loading verification
+        <div className="flex items-center gap-2 text-xs text-[#57534E]">
+          <Loader2 className="h-4 w-4 animate-spin text-[#C25934]" /> Loading verification
           report…
         </div>
       )}
@@ -46,7 +46,7 @@ export default function VerificationResultDetailPage() {
       {error && (
         <div
           role="alert"
-          className="rounded-lg border border-red-800/70 bg-red-950/40 p-4 text-xs text-red-200"
+          className="rounded-xl border border-[#E8B8B8] bg-[#FDF0F0] p-4 text-xs text-[#B33A3A]"
         >
           {error}
         </div>

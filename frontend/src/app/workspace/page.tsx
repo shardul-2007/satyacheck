@@ -126,11 +126,16 @@ export default function WorkspacePage() {
   ];
 
   return (
-    <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <main className="mx-auto max-w-7xl space-y-6 px-4 py-10 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E4DDD0] pb-5">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-50">Verification Workspace</h1>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#C25934]">
+            Document Intelligence Workspace
+          </p>
+          <h1 className="mt-1 font-serif text-3xl font-semibold text-[#1C1917]">
+            Verification Workspace
+          </h1>
+          <p className="mt-1 text-xs text-[#57534E]">
             Upload a synthetic or permitted public document, inspect rendered pages, and run
             Patram 1.5 + SatyaCheck verification.
           </p>
@@ -139,7 +144,7 @@ export default function WorkspacePage() {
           <button
             type="button"
             onClick={() => void handleReset()}
-            className="inline-flex items-center gap-1.5 rounded-md border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D6CEC0] bg-white px-3.5 py-2 text-xs font-medium text-[#1C1917] transition-colors hover:bg-[#F3EFE6]"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" /> Remove / Reset
           </button>
@@ -165,17 +170,19 @@ export default function WorkspacePage() {
             />
 
             <div className="space-y-4">
-              <div className="space-y-3 rounded-lg border border-slate-800 bg-slate-900/70 p-4 text-xs">
-                <h2 className="text-sm font-semibold text-slate-100">Verification Task</h2>
+              <div className="space-y-3 rounded-xl border border-[#E4DDD0] bg-white p-4 text-xs shadow-sm">
+                <h2 className="font-serif text-base font-semibold text-[#1C1917]">
+                  Verification Task
+                </h2>
 
                 <label className="block space-y-1">
-                  <span className="text-slate-300">Extraction Mode / Template</span>
+                  <span className="font-medium text-[#57534E]">Extraction Mode / Template</span>
                   <select
                     value={mode}
                     onChange={(e) =>
                       setMode(e.target.value as "invoice" | "form" | "custom" | "question")
                     }
-                    className="w-full rounded-md border border-slate-700 bg-slate-950 px-2.5 py-2 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                    className="w-full rounded-lg border border-[#D6CEC0] bg-[#FAF7F2] px-2.5 py-2 text-[#1C1917]"
                   >
                     <option value="invoice">Invoice Template (9 fields)</option>
                     <option value="form">Administrative Form Template</option>
@@ -186,25 +193,25 @@ export default function WorkspacePage() {
 
                 {mode === "custom" && (
                   <label className="block space-y-1">
-                    <span className="text-slate-300">Comma-separated fields</span>
+                    <span className="font-medium text-[#57534E]">Comma-separated fields</span>
                     <input
                       type="text"
                       value={customFields}
                       onChange={(e) => setCustomFields(e.target.value)}
-                      className="w-full rounded-md border border-slate-700 bg-slate-950 px-2.5 py-2 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                      className="w-full rounded-lg border border-[#D6CEC0] bg-[#FAF7F2] px-2.5 py-2 text-[#1C1917]"
                     />
                   </label>
                 )}
 
                 {mode === "question" && (
                   <label className="block space-y-1">
-                    <span className="text-slate-300">Question for Patram 1.5</span>
+                    <span className="font-medium text-[#57534E]">Question for Patram 1.5</span>
                     <textarea
                       rows={3}
                       value={question}
                       onChange={(e) => setQuestion(e.target.value)}
                       placeholder="e.g., What is the exact grand total printed on page 1?"
-                      className="w-full rounded-md border border-slate-700 bg-slate-950 px-2.5 py-2 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                      className="w-full rounded-lg border border-[#D6CEC0] bg-[#FAF7F2] px-2.5 py-2 text-[#1C1917]"
                     />
                   </label>
                 )}
@@ -213,14 +220,14 @@ export default function WorkspacePage() {
                   type="button"
                   disabled={!modelReady || isVerifying}
                   onClick={() => void handleVerify()}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-500 disabled:cursor-not-allowed disabled:bg-slate-800 disabled:text-slate-400"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#C25934] px-3 py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#A84927] disabled:cursor-not-allowed disabled:bg-[#E4DDD0] disabled:text-[#57534E]"
                 >
                   <Play className="h-3.5 w-3.5" aria-hidden="true" />
                   {isVerifying ? "Running Patram + SatyaCheck…" : "Start Verification"}
                 </button>
 
                 {!modelReady && (
-                  <p className="text-[11px] text-amber-300">
+                  <p className="text-[11px] font-medium text-[#B4690E]">
                     Verification disabled: Patram 1.5 is not configured or reachable. SatyaCheck
                     never fakes model inference.
                   </p>
@@ -229,7 +236,7 @@ export default function WorkspacePage() {
                 {verifyError && (
                   <div
                     role="alert"
-                    className="rounded border border-red-800/70 bg-red-950/40 p-2.5 text-red-200"
+                    className="rounded-lg border border-[#E8B8B8] bg-[#FDF0F0] p-2.5 text-[#B33A3A]"
                   >
                     {verifyError}
                   </div>
@@ -241,11 +248,11 @@ export default function WorkspacePage() {
           </div>
 
           {auditReport && (
-            <div className="space-y-3 border-t border-slate-800 pt-6">
+            <div className="space-y-3 border-t border-[#E4DDD0] pt-6">
               <div className="flex justify-end">
                 <Link
                   href={`/results/${auditReport.verification_id}`}
-                  className="text-xs font-medium text-indigo-400 hover:underline"
+                  className="text-xs font-semibold text-[#C25934] hover:underline"
                 >
                   Open Dedicated Audit Report Page →
                 </Link>

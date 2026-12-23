@@ -37,9 +37,9 @@ function ViewerInner() {
 
   if (!documentId) {
     return (
-      <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-6 text-xs text-slate-300">
+      <div className="rounded-xl border border-[#E4DDD0] bg-white p-6 text-xs text-[#57534E]">
         No document selected. Upload a document in the{" "}
-        <Link href="/workspace" className="text-indigo-400 hover:underline">
+        <Link href="/workspace" className="font-semibold text-[#C25934] hover:underline">
           Workspace
         </Link>{" "}
         to inspect its rendered pages.
@@ -49,8 +49,8 @@ function ViewerInner() {
 
   if (loading) {
     return (
-      <div className="flex items-center gap-2 text-xs text-slate-300">
-        <Loader2 className="h-4 w-4 animate-spin text-indigo-400" /> Loading document pages…
+      <div className="flex items-center gap-2 text-xs text-[#57534E]">
+        <Loader2 className="h-4 w-4 animate-spin text-[#C25934]" /> Loading document pages…
       </div>
     );
   }
@@ -59,7 +59,7 @@ function ViewerInner() {
     return (
       <div
         role="alert"
-        className="rounded-lg border border-red-800/70 bg-red-950/40 p-4 text-xs text-red-200"
+        className="rounded-xl border border-[#E8B8B8] bg-[#FDF0F0] p-4 text-xs text-[#B33A3A]"
       >
         {error ?? "Document not found."}
       </div>
@@ -78,15 +78,18 @@ function ViewerInner() {
 
 export default function DocumentViewerPage() {
   return (
-    <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
-      <div>
-        <h1 className="text-2xl font-semibold text-slate-50">Document Viewer</h1>
-        <p className="mt-1 text-xs text-slate-400">
+    <main className="mx-auto max-w-7xl space-y-6 px-4 py-10 sm:px-6">
+      <div className="border-b border-[#E4DDD0] pb-4">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#C25934]">
+          Evidence Inspection
+        </p>
+        <h1 className="mt-1 font-serif text-3xl font-semibold text-[#1C1917]">Document Viewer</h1>
+        <p className="mt-1 text-xs text-[#57534E]">
           Inspect rendered document pages. Coordinate highlights appear only when genuinely
           available; otherwise SatyaCheck displays page numbers and verbatim quotes.
         </p>
       </div>
-      <Suspense fallback={<div className="text-xs text-slate-400">Loading viewer…</div>}>
+      <Suspense fallback={<div className="text-xs text-[#57534E]">Loading viewer…</div>}>
         <ViewerInner />
       </Suspense>
     </main>

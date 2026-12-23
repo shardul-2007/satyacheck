@@ -3,10 +3,11 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, ShieldCheck, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
+
+import { SatyaCheckLogoMark } from "@/components/DocumentIllustrations";
 
 const NAV_ITEMS = [
-  { href: "/", label: "Home" },
   { href: "/workspace", label: "Workspace" },
   { href: "/viewer", label: "Document Viewer" },
   { href: "/benchmarks", label: "Benchmarks" },
@@ -19,47 +20,50 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-800 bg-[#0B1120]/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-[#E4DDD0] bg-[#FAF7F2]/95 backdrop-blur-sm">
       <nav
         aria-label="Primary Navigation"
         className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6"
       >
         <Link
           href="/"
-          className="flex items-center gap-2.5 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-400"
+          className="flex items-center gap-2.5 rounded-lg transition-opacity hover:opacity-90"
         >
-          <ShieldCheck className="h-6 w-6 text-indigo-400" aria-hidden="true" />
-          <div>
-            <span className="text-sm font-semibold tracking-tight text-slate-50">
+          <SatyaCheckLogoMark className="h-8 w-8" />
+          <div className="flex flex-col">
+            <span className="font-serif text-lg font-semibold leading-none tracking-tight text-[#1C1917]">
               SatyaCheck
             </span>
-            <span className="ml-2 hidden text-xs text-slate-400 sm:inline">
-              The Trust Layer for Patram 1.5
+            <span className="mt-0.5 hidden text-[11px] font-medium text-[#57534E] sm:inline">
+              Trust Layer for AI Document Intelligence
             </span>
           </div>
         </Link>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-1 lg:flex">
           {NAV_ITEMS.map((item) => {
-            const active =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname?.startsWith(item.href);
+            const active = pathname?.startsWith(item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-400 ${
+                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
                   active
-                    ? "bg-indigo-600/20 text-indigo-300 ring-1 ring-indigo-500/40"
-                    : "text-slate-300 hover:bg-slate-800/70 hover:text-slate-50"
+                    ? "bg-[#FDF1EC] text-[#C25934] ring-1 ring-[#C25934]/30"
+                    : "text-[#57534E] hover:bg-[#F3EFE6] hover:text-[#1C1917]"
                 }`}
               >
                 {item.label}
               </Link>
             );
           })}
+          <Link
+            href="/workspace"
+            className="ml-2 inline-flex items-center gap-1.5 rounded-lg bg-[#C25934] px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#A84927] active:scale-[0.98]"
+          >
+            Get Started <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
         </div>
 
         <button
@@ -67,25 +71,39 @@ export function Navbar() {
           aria-expanded={open}
           aria-label="Toggle navigation menu"
           onClick={() => setOpen((v) => !v)}
-          className="rounded-md p-2 text-slate-300 hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400 md:hidden"
+          className="rounded-lg border border-[#E4DDD0] bg-white p-2 text-[#1C1917] transition-colors hover:bg-[#F3EFE6] lg:hidden"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </nav>
 
       {open && (
-        <div className="border-t border-slate-800 bg-[#0B1120] px-4 py-3 md:hidden">
+        <div className="border-t border-[#E4DDD0] bg-[#FAF7F2] px-4 py-3 lg:hidden">
           <div className="flex flex-col gap-1">
+            <Link
+              href="/"
+              onClick={() => setOpen(false)}
+              className="rounded-lg px-3 py-2 text-sm font-medium text-[#1C1917] hover:bg-[#F3EFE6]"
+            >
+              Home
+            </Link>
             {NAV_ITEMS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="rounded-md px-3 py-2 text-sm text-slate-200 hover:bg-slate-800"
+                className="rounded-lg px-3 py-2 text-sm font-medium text-[#57534E] hover:bg-[#F3EFE6] hover:text-[#1C1917]"
               >
                 {item.label}
               </Link>
             ))}
+            <Link
+              href="/workspace"
+              onClick={() => setOpen(false)}
+              className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#C25934] px-4 py-2.5 text-sm font-semibold text-white"
+            >
+              Get Started <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       )}

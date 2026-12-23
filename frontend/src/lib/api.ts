@@ -9,22 +9,46 @@ import type { DocumentRecord } from "@/types/document";
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
 
-export async function fetchHealth(): Promise<HealthResponse> {
-  const res = await fetch(`${API_BASE_URL}/api/health`, { cache: "no-store" });
-  if (!res.ok) {
-    throw new Error(`Backend health check failed (HTTP ${res.status})`);
+function formatConnectionError(err: unknown): Error {
+  const msg = err instanceof Error ? err.message : "Network error";
+  if (
+    typeof window !== "undefined" &&
+    window.location.hostname !== "localhost" &&
+    API_BASE_URL.includes("localhost")
+  ) {
+    return new Error(
+      `Backend URL is not configured for production (currently ${API_BASE_URL}). Set NEXT_PUBLIC_API_BASE_URL to your deployed SatyaCheck backend URL.`
+    );
   }
-  return (await res.json()) as HealthResponse;
+  return new Error(
+    `Unable to connect to SatyaCheck backend at ${API_BASE_URL} (${msg}). Ensure the FastAPI server is running.`
+  );
+}
+
+export async function fetchHealth(): Promise<HealthResponse> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/health`, { cache: "no-store" });
+    if (!res.ok) {
+      throw new Error(`Backend health check failed (HTTP ${res.status})`);
+    }
+    return (await res.json()) as HealthResponse;
+  } catch (err) {
+    throw formatConnectionError(err);
+  }
 }
 
 export async function fetchSystemStatus(): Promise<SystemStatusResponse> {
-  const res = await fetch(`${API_BASE_URL}/api/v1/system/status`, {
-    cache: "no-store",
-  });
-  if (!res.ok) {
-    throw new Error(`System status check failed (HTTP ${res.status})`);
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/v1/system/status`, {
+      cache: "no-store",
+    });
+    if (!res.ok) {
+      throw new Error(`System status check failed (HTTP ${res.status})`);
+    }
+    return (await res.json()) as SystemStatusResponse;
+  } catch (err) {
+    throw formatConnectionError(err);
   }
-  return (await res.json()) as SystemStatusResponse;
 }
 
 export async function uploadDocument(
@@ -122,9 +146,14 @@ export async function fetchVerification(
 }
 
 export async function fetchLatestBenchmark(): Promise<BenchmarkSummary> {
-  const res = await fetch(`${API_BASE_URL}/api/v1/benchmark/summary`, {
-    cache: "no-store",
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE_URL}/api/v1/benchmark/summary`, {
+      cache: "no-store",
+    });
+  } catch (err) {
+    throw formatConnectionError(err);
+  }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     throw new Error(data?.detail ?? `Benchmark summary unavailable (HTTP ${res.status})`);

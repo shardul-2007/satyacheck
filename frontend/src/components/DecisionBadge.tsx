@@ -6,7 +6,7 @@ import type { DecisionOutcome } from "@/types/audit";
 export function DecisionBadge({ decision }: { decision: DecisionOutcome }) {
   if (decision === "VERIFIED") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-950/70 px-2.5 py-1 text-xs font-semibold text-emerald-300 ring-1 ring-emerald-700/60">
+      <span className="inline-flex items-center gap-1.5 rounded-md border border-[#A7D7CC] bg-[#E9F5F2] px-2.5 py-1 text-xs font-semibold text-[#2E7D6B]">
         <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
         VERIFIED
       </span>
@@ -14,14 +14,14 @@ export function DecisionBadge({ decision }: { decision: DecisionOutcome }) {
   }
   if (decision === "REVIEW_REQUIRED") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-md bg-amber-950/70 px-2.5 py-1 text-xs font-semibold text-amber-300 ring-1 ring-amber-700/60">
+      <span className="inline-flex items-center gap-1.5 rounded-md border border-[#E8C975] bg-[#FEF5D4] px-2.5 py-1 text-xs font-semibold text-[#A66300]">
         <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
         REVIEW_REQUIRED
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-md bg-red-950/70 px-2.5 py-1 text-xs font-semibold text-red-300 ring-1 ring-red-700/60">
+    <span className="inline-flex items-center gap-1.5 rounded-md border border-[#E8B8B8] bg-[#FDF0F0] px-2.5 py-1 text-xs font-semibold text-[#B33A3A]">
       <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
       ABSTAIN
     </span>

@@ -3,6 +3,8 @@
 import React, { useRef, useState } from "react";
 import { Upload } from "lucide-react";
 
+import { MiniScanIllustration } from "@/components/DocumentIllustrations";
+
 const ALLOWED_EXTENSIONS = [".pdf", ".png", ".jpg", ".jpeg"];
 const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
 
@@ -67,10 +69,10 @@ export function UploadDropzone({
             inputRef.current?.click();
           }
         }}
-        className={`cursor-pointer rounded-lg border-2 border-dashed p-8 text-center transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-400 ${
+        className={`cursor-pointer rounded-2xl border-2 border-dashed p-10 text-center transition-colors ${
           isDragging
-            ? "border-indigo-400 bg-indigo-950/30"
-            : "border-slate-700 bg-slate-900/60 hover:border-slate-500"
+            ? "border-[#C25934] bg-[#FDF1EC]"
+            : "border-[#D6CEC0] bg-white hover:border-[#C25934]/60 hover:bg-[#FAF7F2]"
         }`}
       >
         <input
@@ -83,23 +85,26 @@ export function UploadDropzone({
             if (file) validateAndEmit(file);
           }}
         />
-        <Upload className="mx-auto h-8 w-8 text-indigo-400" aria-hidden="true" />
-        <p className="mt-3 text-sm font-medium text-slate-100">
+        <div className="mx-auto flex w-fit items-center gap-3">
+          <MiniScanIllustration className="h-10 w-9" />
+          <Upload className="h-6 w-6 text-[#C25934]" aria-hidden="true" />
+        </div>
+        <p className="mt-4 text-sm font-semibold text-[#1C1917]">
           Drag and drop a synthetic or public document, or press Enter to browse
         </p>
-        <p className="mt-1 text-xs text-slate-400">
-          PDF, PNG, JPG, JPEG · Max 25 MB · Stored temporarily outside public/
+        <p className="mt-1 text-xs text-[#57534E]">
+          PDF, PNG, JPG, JPEG · Max 25 MB · Rendered temporarily outside public/
         </p>
 
         {isUploading && (
           <div className="mx-auto mt-5 max-w-sm" role="status" aria-live="polite">
-            <div className="flex justify-between text-xs text-slate-300">
-              <span>Validating & rendering pages…</span>
-              <span>{progress}%</span>
+            <div className="flex justify-between text-xs text-[#57534E]">
+              <span>Validating &amp; rendering pages…</span>
+              <span className="font-mono font-medium text-[#1C1917]">{progress}%</span>
             </div>
-            <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-800">
+            <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#E4DDD0]">
               <div
-                className="h-full bg-indigo-500 transition-all"
+                className="h-full bg-[#C25934] transition-all"
                 style={{ width: `${progress}%` }}
               />
             </div>
@@ -110,7 +115,7 @@ export function UploadDropzone({
       {displayError && (
         <div
           role="alert"
-          className="rounded-md border border-red-800/70 bg-red-950/40 p-3 text-xs text-red-200"
+          className="rounded-lg border border-[#E8B8B8] bg-[#FDF0F0] p-3 text-xs font-medium text-[#B33A3A]"
         >
           {displayError}
         </div>
