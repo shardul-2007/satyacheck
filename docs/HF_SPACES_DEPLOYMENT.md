@@ -17,18 +17,18 @@ This guide covers deploying the **SatyaCheck FastAPI backend + `bharatgenai/Patr
    - Create a **Read** access token (`HF_TOKEN`) under **Settings → Access Tokens**.
 3. **Create a new Space**
    - Go to **Spaces → Create new Space**.
-   - Name it (e.g., `satyacheck-api`) and choose **Docker** as the Space SDK (Blank Docker template).
+   - Name it **`satyacheck-backend`** and choose **Docker** as the Space SDK (Blank Docker template).
 4. **Select compatible GPU hardware**
    - Choose a GPU tier with **>= 24 GB VRAM** (e.g., **Nvidia L4 (24 GB)** or **Nvidia A10G (24 GB)**).
    - *(Optional)* Attach **Persistent Storage** and set `HF_HOME=/data/.cache/huggingface` so model weights are cached across restarts without re-downloading.
 5. **Configure Space Secrets and Environment Variables**
    - Under **Settings → Variables and secrets**:
      - **Secret:** `HF_TOKEN` = `<your_hf_read_token>` (never put this in Variables or Git)
-     - **Variable:** `PATRAM_MODEL` = `bharatgenai/Patram1.5-7B`
+     - **Variable:** `PATRAM_MODEL` = `bharatgenai/Patram1.5-7B` (also accepts `MODEL_ID`)
      - **Variable:** `PATRAM_PROVIDER` = `transformers`
      - **Variable:** `PATRAM_LOAD_ON_STARTUP` = `true`
      - **Variable:** `MAX_CONCURRENT_INFERENCES` = `1`
-     - **Variable:** `CORS_ORIGINS` = `["https://<your-frontend-domain>"]`
+     - **Variable:** `ALLOWED_ORIGINS` = `["https://frontend-seven-ecru-61la4jq9i8.vercel.app"]`
 6. **Push only the `backend/` folder to the Space repository**
    ```bash
    git clone https://huggingface.co/spaces/<your-username>/satyacheck-api

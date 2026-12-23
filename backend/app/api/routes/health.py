@@ -76,6 +76,7 @@ def health_check(
     )
 
 
+@router.get("/api/status", response_model=SystemStatusResponse)
 @router.get("/api/v1/system/status", response_model=SystemStatusResponse)
 def system_status(
     settings: Annotated[Settings, Depends(get_settings)],

@@ -31,7 +31,10 @@ class Settings(BaseSettings):
         default=8000, validation_alias=AliasChoices("PORT", "BACKEND_PORT")
     )
     cors_origins: list[str] = Field(
-        default_factory=lambda: ["http://localhost:3000"],
+        default_factory=lambda: [
+            "http://localhost:3000",
+            "https://frontend-seven-ecru-61la4jq9i8.vercel.app",
+        ],
         validation_alias=AliasChoices("ALLOWED_ORIGINS", "CORS_ORIGINS"),
     )
     allowed_origin_regex: str | None = Field(
@@ -59,7 +62,7 @@ class Settings(BaseSettings):
     patram_provider: PatramProviderName = "none"
     patram_model_id: str = Field(
         default="bharatgenai/Patram1.5-7B",
-        validation_alias=AliasChoices("PATRAM_MODEL", "PATRAM_MODEL_ID"),
+        validation_alias=AliasChoices("PATRAM_MODEL", "PATRAM_MODEL_ID", "MODEL_ID"),
     )
     patram_timeout_seconds: float = 120.0
     patram_max_retries: int = 2

@@ -24,9 +24,10 @@ Configure in **Vercel Project → Settings → Environment Variables**:
 
 ## 2. Backend CORS Configuration (Hugging Face Space)
 
-On your Hugging Face Space backend, configure CORS to allow both your Vercel production domain and preview deployments:
+On your Hugging Face Space backend (`satyacheck-backend`), configure CORS to allow both your Vercel production domain and preview deployments:
 
-- **`ALLOWED_ORIGINS`:** `["https://satyacheck.vercel.app"]` *(your Vercel production URL)*
+- **Live Vercel Production URL:** `https://frontend-seven-ecru-61la4jq9i8.vercel.app`
+- **`ALLOWED_ORIGINS`:** `["https://frontend-seven-ecru-61la4jq9i8.vercel.app"]`
 - **`ALLOWED_ORIGIN_REGEX`:** `https://.*\\.vercel\\.app` *(allows Vercel Preview URLs without opening `*`)*
 
 ---

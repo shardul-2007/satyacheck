@@ -58,3 +58,13 @@ def test_patram_model_and_port_env_aliases(monkeypatch: object) -> None:
     s = Settings(satyacheck_env="test")
     assert s.patram_model_id == "bharatgenai/Patram1.5-7B"
     assert s.backend_port == 7860
+
+
+def test_api_status_alias_and_model_id_env(monkeypatch: object) -> None:
+    reset_patram_adapter_cache()
+    monkeypatch.setenv("MODEL_ID", "bharatgenai/Patram1.5-7B")  # type: ignore[attr-defined]
+    app = create_app()
+    client = TestClient(app)
+    resp = client.get("/api/status")
+    assert resp.status_code == 200
+    assert resp.json()["patram"]["model_id"] == "bharatgenai/Patram1.5-7B"

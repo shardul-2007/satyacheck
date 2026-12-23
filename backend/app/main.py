@@ -18,6 +18,7 @@ from app.middleware.observability import RequestObservabilityMiddleware
 from app.middleware.rate_limit import RateLimitMiddleware
 from app.services.document_store import get_document_store
 from app.services.patram_client import get_patram_adapter
+from app.services.providers.transformers_provider import PatramStartupError
 
 _startup_logger = logging.getLogger("satyacheck.lifecycle")
 
@@ -49,16 +50,27 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
                 }
             )
         )
-        health = get_patram_adapter(settings).warmup()
-        _startup_logger.info(
-            json.dumps(
-                {
-                    "event": "model_loading_finished",
-                    "availability_state": health.availability_state,
-                    "detail": health.detail,
-                }
+        try:
+            health = get_patram_adapter(settings).warmup()
+            _startup_logger.info(
+                json.dumps(
+                    {
+                        "event": "model_loading_finished",
+                        "availability_state": health.availability_state,
+                        "detail": health.detail,
+                    }
+                )
             )
-        )
+        except PatramStartupError as exc:
+            _startup_logger.error(
+                json.dumps(
+                    {
+                        "event": "model_startup_failed",
+                        "availability_state": "MODEL ERROR",
+                        "detail": str(exc),
+                    }
+                )
+            )
     try:
         yield
     finally:
