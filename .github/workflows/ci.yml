@@ -1,0 +1,56 @@
+name: SatyaCheck CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install frontend dependencies
+        run: npm ci
+      - name: Lint frontend
+        run: npm run lint
+      - name: Typecheck frontend
+        run: npm run typecheck
+      - name: Run frontend accessibility & UI tests
+        run: npm test
+      - name: Build frontend
+        run: npm run build
+
+  backend-and-benchmark-schemas:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install backend dependencies
+        run: pip install -e ".[dev]"
+      - name: Run ruff
+        run: ruff check app tests ../evaluation
+      - name: Run mypy
+        run: mypy app
+      - name: Run backend unit & mock-Patram integration tests (no HF_TOKEN required)
+        env:
+          SATYACHECK_ENV: test
+          PATRAM_PROVIDER: none
+        run: pytest -v
+      - name: Validate benchmark schemas & fixture pipeline
+        working-directory: .
+        run: python -m evaluation.run_all --mode fixture --docs-per-category 1
