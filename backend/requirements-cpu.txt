@@ -1,0 +1,11 @@
+# Lean CPU-only backend dependencies (no torch/transformers).
+# Suitable for 512 MB free-tier hosts (e.g., Render Free) running API + verification
+# with PATRAM_PROVIDER=none or PATRAM_PROVIDER=vllm (external GPU).
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.30.0,<1.0.0
+pydantic>=2.7.0,<3.0.0
+pydantic-settings>=2.3.0,<3.0.0
+python-multipart>=0.0.9,<1.0.0
+pymupdf>=1.24.0,<2.0.0
+pillow>=10.3.0,<12.0.0
+httpx>=0.27.0,<1.0.0

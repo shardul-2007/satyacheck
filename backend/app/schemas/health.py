@@ -7,6 +7,7 @@ from pydantic import BaseModel
 ModelAvailabilityState = Literal[
     "REAL MODEL AVAILABLE",
     "MODEL NOT CONFIGURED",
+    "MODEL NOT LOADED",
     "MODEL LOADING",
     "MODEL ERROR",
 ]
@@ -21,7 +22,14 @@ class PatramAdapterHealth(BaseModel):
     reachable: bool
     availability_state: ModelAvailabilityState
     status: Literal[
-        "READY", "NOT_CONFIGURED", "LOADING", "UNREACHABLE", "MISSING_DEPENDENCIES", "ERROR"
+        "READY",
+        "NOT_LOADED",
+        "NOT_CONFIGURED",
+        "LOADING",
+        "FAILED",
+        "UNREACHABLE",
+        "MISSING_DEPENDENCIES",
+        "ERROR",
     ]
     detail: str
 

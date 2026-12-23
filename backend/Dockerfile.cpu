@@ -1,0 +1,36 @@
+# SatyaCheck Backend — Lean CPU Configuration (Optional Free-Tier Hosting)
+# Does NOT include PyTorch/Transformers and CANNOT run Patram 1.5 7B locally.
+# Defaults to PATRAM_PROVIDER=none (explicitly reports MODEL NOT CONFIGURED)
+# unless pointed to an external GPU vLLM endpoint (PATRAM_PROVIDER=vllm).
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PORT=8000 \
+    PATRAM_MODEL=bharatgenai/Patram1.5-7B \
+    PATRAM_PROVIDER=none \
+    PATRAM_LOAD_ON_STARTUP=false \
+    MAX_CONCURRENT_INFERENCES=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgl1 \
+    libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN useradd -m -u 1000 user
+WORKDIR /app
+
+COPY requirements-cpu.txt .
+RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir -r requirements-cpu.txt
+
+COPY app ./app
+
+RUN mkdir -p /tmp/satyacheck_docs \
+    && chown -R user:user /app /tmp/satyacheck_docs
+
+USER user
+
+EXPOSE 8000
+
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1 --timeout-graceful-shutdown 30"]

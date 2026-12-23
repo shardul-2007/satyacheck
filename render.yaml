@@ -1,0 +1,26 @@
+# Optional Render Free-Tier Blueprint for SatyaCheck CPU API
+# - Free tier: 512 MB RAM, <1 vCPU, sleeps after 15 min inactivity (30-60s cold start), 750 hrs/mo.
+# - No credit card required for Render free web services.
+# - CANNOT run bharatgenai/Patram1.5-7B locally; reports MODEL NOT CONFIGURED unless
+#   PATRAM_PROVIDER=vllm is pointed to an external GPU endpoint.
+services:
+  - type: web
+    name: satyacheck-api-cpu
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile.cpu
+    dockerContext: ./backend
+    healthCheckPath: /health
+    envVars:
+      - key: SATYACHECK_ENV
+        value: production
+      - key: PATRAM_PROVIDER
+        value: none
+      - key: PATRAM_MODEL
+        value: bharatgenai/Patram1.5-7B
+      - key: PATRAM_LOAD_ON_STARTUP
+        value: "false"
+      - key: ALLOWED_ORIGINS
+        value: '["https://frontend-seven-ecru-61la4jq9i8.vercel.app"]'
+      - key: ALLOWED_ORIGIN_REGEX
+        value: 'https://.*\.vercel\.app'

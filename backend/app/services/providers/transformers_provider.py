@@ -149,7 +149,7 @@ class TransformersProvider(PatramAdapter):
                 configured=True,
                 reachable=False,
                 availability_state="MODEL ERROR",
-                status="ERROR",
+                status="FAILED",
                 detail=self._load_error,
             )
         if self._model is not None and self._processor is not None:
@@ -167,9 +167,12 @@ class TransformersProvider(PatramAdapter):
             model_id=self.model_id,
             configured=True,
             reachable=False,
-            availability_state="MODEL LOADING",
-            status="LOADING",
-            detail=f"Transformers runtime ready; {self.model_id} not yet loaded into memory.",
+            availability_state="MODEL NOT LOADED",
+            status="NOT_LOADED",
+            detail=(
+                f"Transformers runtime ready; {self.model_id} is not loaded yet "
+                "(lazy-load pending)."
+            ),
         )
 
     def warmup(self) -> PatramAdapterHealth:

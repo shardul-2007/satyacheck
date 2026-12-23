@@ -68,3 +68,39 @@ def test_api_status_alias_and_model_id_env(monkeypatch: object) -> None:
     resp = client.get("/api/status")
     assert resp.status_code == 200
     assert resp.json()["patram"]["model_id"] == "bharatgenai/Patram1.5-7B"
+
+
+def test_transformers_health_distinguishes_not_loaded_loading_ready_failed(
+    monkeypatch: object,
+) -> None:
+    from app.services.providers.transformers_provider import TransformersProvider
+
+    monkeypatch.setattr(TransformersProvider, "_dependencies_available", staticmethod(lambda: True))
+    provider = TransformersProvider(model_id="bharatgenai/Patram1.5-7B")
+
+    # 1. Not loaded yet (must NOT report MODEL LOADING)
+    h_init = provider.health()
+    assert h_init.status == "NOT_LOADED"
+    assert h_init.availability_state == "MODEL NOT LOADED"
+
+    # 2. Actively loading
+    provider._loading = True
+    h_loading = provider.health()
+    assert h_loading.status == "LOADING"
+    assert h_loading.availability_state == "MODEL LOADING"
+    provider._loading = False
+
+    # 3. Failed
+    provider._load_error = "CUDA out of memory"
+    h_failed = provider.health()
+    assert h_failed.status == "FAILED"
+    assert h_failed.availability_state == "MODEL ERROR"
+    provider._load_error = None
+
+    # 4. Ready
+    provider._model = object()
+    provider._processor = object()
+    provider._resolved_device = "cuda:0"
+    h_ready = provider.health()
+    assert h_ready.status == "READY"
+    assert h_ready.availability_state == "REAL MODEL AVAILABLE"

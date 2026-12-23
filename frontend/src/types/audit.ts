@@ -7,6 +7,7 @@ export type QualitativeEvidenceStatus =
 export type ModelAvailabilityState =
   | "REAL MODEL AVAILABLE"
   | "MODEL NOT CONFIGURED"
+  | "MODEL NOT LOADED"
   | "MODEL LOADING"
   | "MODEL ERROR";
 
