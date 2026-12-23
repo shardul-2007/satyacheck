@@ -3,26 +3,18 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, status
 from fastapi.responses import JSONResponse
 
+from app.api.routes.benchmarks import resolve_reports_dir
 from app.config import Settings, get_settings
 from app.schemas.api_v1 import LivenessResponse, SystemStatusResponse
 from app.schemas.health import HealthResponse
 from app.services.patram_client import get_patram_adapter
 
 router = APIRouter(tags=["health"])
-
-_SUMMARY_PATH = (
-    Path(__file__).resolve().parents[4]
-    / "evaluation"
-    / "reports"
-    / "generated"
-    / "benchmark_summary.json"
-)
 
 
 @router.get("/health", response_model=LivenessResponse)
@@ -91,9 +83,10 @@ def system_status(
     bench_available = False
     bench_mode: str | None = None
     bench_ts: str | None = None
-    if _SUMMARY_PATH.exists():
+    summary_path = resolve_reports_dir(settings) / "benchmark_summary.json"
+    if summary_path.exists():
         try:
-            meta = json.loads(_SUMMARY_PATH.read_text(encoding="utf-8")).get(
+            meta = json.loads(summary_path.read_text(encoding="utf-8")).get(
                 "metadata", {}
             )
             bench_available = True

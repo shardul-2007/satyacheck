@@ -104,3 +104,25 @@ def test_transformers_health_distinguishes_not_loaded_loading_ready_failed(
     h_ready = provider.health()
     assert h_ready.status == "READY"
     assert h_ready.availability_state == "REAL MODEL AVAILABLE"
+
+
+def test_cors_origins_parses_comma_separated_and_json(monkeypatch: object) -> None:
+    monkeypatch.setenv(  # type: ignore[attr-defined]
+        "ALLOWED_ORIGINS",
+        "https://frontend-seven-ecru-61la4jq9i8.vercel.app, http://localhost:3000",
+    )
+    s = Settings(satyacheck_env="test")
+    assert s.cors_origins == [
+        "https://frontend-seven-ecru-61la4jq9i8.vercel.app",
+        "http://localhost:3000",
+    ]
+
+
+def test_benchmark_reports_dir_override(tmp_path: object) -> None:
+    from pathlib import Path
+
+    from app.api.routes.benchmarks import resolve_reports_dir
+
+    custom_dir = Path(str(tmp_path))
+    s = Settings(satyacheck_env="test", benchmark_reports_dir=str(custom_dir))
+    assert resolve_reports_dir(s) == custom_dir

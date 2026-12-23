@@ -20,11 +20,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN useradd -m -u 1000 user
 WORKDIR /app
 
-COPY requirements-cpu.txt .
+COPY backend/requirements-cpu.txt .
 RUN pip install --no-cache-dir --upgrade pip \
     && pip install --no-cache-dir -r requirements-cpu.txt
 
-COPY app ./app
+COPY backend/app ./app
+COPY evaluation/reports/generated ./evaluation_reports
 
 RUN mkdir -p /tmp/satyacheck_docs \
     && chown -R user:user /app /tmp/satyacheck_docs

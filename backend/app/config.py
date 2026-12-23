@@ -4,11 +4,12 @@ Secrets such as HF_TOKEN and PATRAM_VLLM_API_KEY are loaded strictly on the
 backend and must never be exposed to frontend responses or logs.
 """
 
+import json
 from functools import lru_cache
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import AliasChoices, Field, SecretStr
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import AliasChoices, Field, SecretStr, field_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 PatramProviderName = Literal["none", "vllm", "transformers"]
 
@@ -30,7 +31,7 @@ class Settings(BaseSettings):
     backend_port: int = Field(
         default=8000, validation_alias=AliasChoices("PORT", "BACKEND_PORT")
     )
-    cors_origins: list[str] = Field(
+    cors_origins: Annotated[list[str], NoDecode] = Field(
         default_factory=lambda: [
             "http://localhost:3000",
             "https://frontend-seven-ecru-61la4jq9i8.vercel.app",
@@ -41,6 +42,22 @@ class Settings(BaseSettings):
         default=None,
         validation_alias=AliasChoices("ALLOWED_ORIGIN_REGEX", "CORS_ORIGIN_REGEX"),
     )
+    benchmark_reports_dir: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("BENCHMARK_REPORTS_DIR"),
+    )
+
+    @field_validator("cors_origins", mode="before")
+    @classmethod
+    def _parse_cors_origins(cls, value: object) -> object:
+        if isinstance(value, str):
+            stripped = value.strip()
+            if not stripped:
+                return []
+            if stripped.startswith("["):
+                return json.loads(stripped)
+            return [origin.strip() for origin in stripped.split(",") if origin.strip()]
+        return value
 
     # Document & Inference Safety Limits
     max_upload_mb: int = 15

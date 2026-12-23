@@ -7,9 +7,17 @@ import type {
 import type { DocumentRecord } from "@/types/document";
 
 export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
+  (process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000").replace(/\/+$/, "");
+
+const DEFAULT_TIMEOUT_MS = 45_000;
+const INFERENCE_TIMEOUT_MS = 130_000;
 
 function formatConnectionError(err: unknown): Error {
+  if (err instanceof DOMException && err.name === "AbortError") {
+    return new Error(
+      `Request to SatyaCheck backend (${API_BASE_URL}) timed out. If the backend is waking from a cold start, please retry in a few seconds.`
+    );
+  }
   const msg = err instanceof Error ? err.message : "Network error";
   if (
     typeof window !== "undefined" &&
@@ -25,30 +33,38 @@ function formatConnectionError(err: unknown): Error {
   );
 }
 
-export async function fetchHealth(): Promise<HealthResponse> {
+async function fetchWithTimeout(
+  url: string,
+  init: RequestInit = {},
+  timeoutMs: number = DEFAULT_TIMEOUT_MS
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await fetch(`${API_BASE_URL}/api/health`, { cache: "no-store" });
-    if (!res.ok) {
-      throw new Error(`Backend health check failed (HTTP ${res.status})`);
-    }
-    return (await res.json()) as HealthResponse;
+    return await fetch(url, { ...init, signal: controller.signal });
   } catch (err) {
     throw formatConnectionError(err);
+  } finally {
+    clearTimeout(timer);
   }
 }
 
-export async function fetchSystemStatus(): Promise<SystemStatusResponse> {
-  try {
-    const res = await fetch(`${API_BASE_URL}/api/v1/system/status`, {
-      cache: "no-store",
-    });
-    if (!res.ok) {
-      throw new Error(`System status check failed (HTTP ${res.status})`);
-    }
-    return (await res.json()) as SystemStatusResponse;
-  } catch (err) {
-    throw formatConnectionError(err);
+export async function fetchHealth(): Promise<HealthResponse> {
+  const res = await fetchWithTimeout(`${API_BASE_URL}/api/health`, { cache: "no-store" });
+  if (!res.ok) {
+    throw new Error(`Backend health check failed (HTTP ${res.status})`);
   }
+  return (await res.json()) as HealthResponse;
+}
+
+export async function fetchSystemStatus(): Promise<SystemStatusResponse> {
+  const res = await fetchWithTimeout(`${API_BASE_URL}/api/v1/system/status`, {
+    cache: "no-store",
+  });
+  if (!res.ok) {
+    throw new Error(`System status check failed (HTTP ${res.status})`);
+  }
+  return (await res.json()) as SystemStatusResponse;
 }
 
 export async function uploadDocument(
@@ -79,6 +95,14 @@ export async function uploadDocument(
       }
     };
 
+    xhr.timeout = INFERENCE_TIMEOUT_MS;
+    xhr.ontimeout = () => {
+      reject(
+        new Error(
+          `Upload to SatyaCheck backend (${API_BASE_URL}) timed out. If the backend is waking from a cold start, please retry.`
+        )
+      );
+    };
     xhr.onerror = () => {
       reject(formatConnectionError(new Error("Network error")));
     };
@@ -90,9 +114,10 @@ export async function uploadDocument(
 }
 
 export async function fetchDocument(documentId: string): Promise<DocumentRecord> {
-  const res = await fetch(`${API_BASE_URL}/api/v1/documents/${documentId}`, {
-    cache: "no-store",
-  });
+  const res = await fetchWithTimeout(
+    `${API_BASE_URL}/api/v1/documents/${encodeURIComponent(documentId)}`,
+    { cache: "no-store" }
+  );
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
     throw new Error(err?.detail ?? `Document not found (HTTP ${res.status})`);
@@ -101,9 +126,10 @@ export async function fetchDocument(documentId: string): Promise<DocumentRecord>
 }
 
 export async function deleteDocument(documentId: string): Promise<void> {
-  const res = await fetch(`${API_BASE_URL}/api/v1/documents/${documentId}`, {
-    method: "DELETE",
-  });
+  const res = await fetchWithTimeout(
+    `${API_BASE_URL}/api/v1/documents/${encodeURIComponent(documentId)}`,
+    { method: "DELETE" }
+  );
   if (!res.ok && res.status !== 404) {
     throw new Error(`Failed to delete document (HTTP ${res.status})`);
   }
@@ -116,13 +142,14 @@ export async function runVerification(payload: {
   question?: string;
   verification_mode?: "standard" | "strict";
 }): Promise<VerifyResponse> {
-  const res = await fetch(
+  const res = await fetchWithTimeout(
     `${API_BASE_URL}/api/v1/documents/${encodeURIComponent(payload.document_id)}/verify`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
-    }
+    },
+    INFERENCE_TIMEOUT_MS
   );
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
@@ -134,7 +161,7 @@ export async function runVerification(payload: {
 export async function fetchVerification(
   verificationId: string
 ): Promise<VerifyResponse> {
-  const res = await fetch(
+  const res = await fetchWithTimeout(
     `${API_BASE_URL}/api/v1/verifications/${encodeURIComponent(verificationId)}`,
     { cache: "no-store" }
   );
@@ -146,14 +173,9 @@ export async function fetchVerification(
 }
 
 export async function fetchLatestBenchmark(): Promise<BenchmarkSummary> {
-  let res: Response;
-  try {
-    res = await fetch(`${API_BASE_URL}/api/v1/benchmark/summary`, {
-      cache: "no-store",
-    });
-  } catch (err) {
-    throw formatConnectionError(err);
-  }
+  const res = await fetchWithTimeout(`${API_BASE_URL}/api/v1/benchmark/summary`, {
+    cache: "no-store",
+  });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     throw new Error(data?.detail ?? `Benchmark summary unavailable (HTTP ${res.status})`);

@@ -6,20 +6,35 @@ import json
 from pathlib import Path
 from typing import Annotated, Any
 
-from fastapi import APIRouter, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+
+from app.config import Settings, get_settings
 
 router = APIRouter(prefix="/api/v1", tags=["benchmarks"])
 
-_REPORTS_DIR = (
-    Path(__file__).resolve().parents[4] / "evaluation" / "reports" / "generated"
-)
+
+def resolve_reports_dir(settings: Settings | None = None) -> Path:
+    """Locate generated benchmark reports in monorepo dev or Docker container layouts."""
+    if settings and settings.benchmark_reports_dir:
+        return Path(settings.benchmark_reports_dir)
+    repo_reports = (
+        Path(__file__).resolve().parents[4] / "evaluation" / "reports" / "generated"
+    )
+    if repo_reports.exists():
+        return repo_reports
+    container_reports = Path(__file__).resolve().parents[3] / "evaluation_reports"
+    if container_reports.exists():
+        return container_reports
+    return repo_reports
 
 
 @router.get("/benchmark/summary")
 @router.get("/benchmarks/latest")
-def get_benchmark_summary() -> dict[str, Any]:
+def get_benchmark_summary(
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> dict[str, Any]:
     """Return the latest reproducible benchmark summary JSON."""
-    summary_path = _REPORTS_DIR / "benchmark_summary.json"
+    summary_path = resolve_reports_dir(settings) / "benchmark_summary.json"
     if not summary_path.exists():
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -34,12 +49,13 @@ def get_benchmark_summary() -> dict[str, Any]:
 
 @router.get("/benchmark/results")
 def get_benchmark_results(
+    settings: Annotated[Settings, Depends(get_settings)],
     limit: Annotated[int, Query(ge=1, le=500)] = 50,
     offset: Annotated[int, Query(ge=0)] = 0,
     category: Annotated[str | None, Query()] = None,
 ) -> dict[str, Any]:
     """Return paginated per-case benchmark results."""
-    cases_path = _REPORTS_DIR / "per_case_results.json"
+    cases_path = resolve_reports_dir(settings) / "per_case_results.json"
     if not cases_path.exists():
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
