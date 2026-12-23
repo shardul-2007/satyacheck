@@ -1,0 +1,55 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/dist/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Model Weights & Hugging Face Caches (NEVER commit weights)
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+*.gguf
+hf_cache/
+models/
+weights/
+
+# Runtime Artifacts & Uploads
+uploads/
+tmp/
+logs/
+*.log
+evaluation/reports/generated/
+dataset/synthetic/
+dataset/ground_truth/manifest.json
+dataset/ground_truth/cases.jsonl
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

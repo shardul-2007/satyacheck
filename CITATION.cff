@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use SatyaCheck in your research or competition evaluation, please cite it as below."
+title: "SatyaCheck: The Trust Layer for Patram 1.5"
+type: software
+license: Apache-2.0
+authors:
+  - name: "SatyaCheck Contributors"
+keywords:
+  - bharatgen
+  - patram
+  - document-verification
+  - zero-silent-errors
+  - vision-language-models
+  - abstention
+references:
+  - type: software
+    title: "Patram 1.5 (bharatgenai/Patram1.5-7B)"
+    url: "https://huggingface.co/bharatgenai/Patram1.5-7B"
+    license: Apache-2.0
