@@ -1,0 +1,1 @@
+"""SatyaCheck evaluation & benchmarking package."""
