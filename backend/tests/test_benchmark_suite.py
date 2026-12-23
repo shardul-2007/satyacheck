@@ -61,6 +61,29 @@ def test_run_all_fixture_mode_reduces_silent_error_escape_rate(tmp_path: Path) -
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
     assert summary["metadata"]["run_mode"] == "FIXTURE_TEST_MODE_NOT_REAL_MODEL"
 
+    # Verify baseline & SatyaCheck evaluated the exact same input cases
+    cases_payload = json.loads(Path(res["paths"]["cases_json"]).read_text(encoding="utf-8"))
+    base_ids = [c["case_id"] for c in cases_payload["baseline_cases"]]
+    sc_ids = [c["case_id"] for c in cases_payload["satyacheck_cases"]]
+    assert base_ids == sc_ids
+    assert len(base_ids) == 220
+
+
+def test_dataset_mutations_are_reproducible_and_ground_truth_loads(tmp_path: Path) -> None:
+    from evaluation.schemas.dataset_schema import BenchmarkManifest
+
+    m1 = generate_benchmark_dataset(tmp_path / "run1", docs_per_category=1)
+    m2 = generate_benchmark_dataset(tmp_path / "run2", docs_per_category=1)
+
+    assert [d.source_document_hash for d in m1.documents] == [
+        d.source_document_hash for d in m2.documents
+    ]
+    loaded = BenchmarkManifest.model_validate_json(
+        (tmp_path / "run1" / "ground_truth" / "manifest.json").read_text(encoding="utf-8")
+    )
+    assert loaded.total_documents == 10
+    assert loaded.total_cases == 110
+
 
 def test_metrics_definitions_and_denominators() -> None:
     records = [
